@@ -9,8 +9,8 @@ import {
 } from "@/app/[locale]/kontakt/actions";
 
 const field =
-  "w-full border border-line bg-background px-4 py-3 text-cream placeholder:text-muted/50 outline-none transition-colors focus:border-acid";
-const label = "label-mono mb-2 block text-muted";
+  "w-full border border-cream/25 bg-background px-4 py-3 text-cream placeholder:text-cream/40 outline-none transition-[border-color,box-shadow] hover:border-cream/45 focus:border-acid focus:shadow-[4px_4px_0_0_var(--color-acid)]";
+const label = "label-mono mb-2 block text-cream/85";
 
 export default function ContactForm() {
   const t = useTranslations("contact.form");

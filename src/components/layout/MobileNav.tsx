@@ -56,11 +56,10 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
                     href={link.href}
                     onClick={onClose}
                     className={cn(
-                      "flex items-baseline gap-4 py-3.5 font-display text-[2.4rem] leading-none transition-colors",
+                      "block py-3.5 font-display text-[2.4rem] leading-none transition-colors",
                       active ? "text-acid" : "text-cream hover:text-acid",
                     )}
                   >
-                    <span className="label-mono text-cream/40">0{i + 1}</span>
                     {t(link.key)}
                   </Link>
                 </motion.div>

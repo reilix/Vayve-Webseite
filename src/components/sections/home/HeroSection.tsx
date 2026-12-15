@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Container from "@/components/layout/Container";
-import CornerMarks from "@/components/retro/CornerMarks";
 
 // Feste Höhen/Verzögerungen statt Math.random: identisches HTML bei jedem
 // Rendern, damit die Seite sauber gecacht werden kann.
@@ -22,20 +21,12 @@ export default async function HeroSection() {
       <div className="retro-floor" />
 
       <Container className="relative z-10 flex min-h-[100svh] flex-col justify-between pt-24 pb-8 md:pt-28">
-        {/* Statuszeile */}
-        <div className="label-mono flex items-center justify-between gap-4 border-b border-line pb-3 text-cream/60">
-          <span className="flex items-center gap-2">
-            <span className="animate-blink inline-block size-2 rounded-full bg-primary" />
-            REC — {t("status")}
-          </span>
-          <span className="hidden md:inline">VAYVE/SYS v26.11</span>
-          <span className="hidden sm:inline">HH 53.55°N 9.99°E</span>
-        </div>
+        <div aria-hidden />
 
         {/* Headline */}
         <div className="relative py-12 md:py-16">
           <p className="label-mono mb-6 inline-flex items-center gap-3 border border-acid/60 px-3 py-1.5 text-acid">
-            ▸ {t("eyebrow")}
+            {t("eyebrow")}
           </p>
           <h1 className="font-display text-[clamp(2.7rem,10.5vw,9.5rem)] leading-[0.86]">
             <span className="block text-cream">{t("line1")}</span>
@@ -67,11 +58,10 @@ export default async function HeroSection() {
               />
             ))}
           </div>
-          <span className="label-mono hidden text-cream/50 md:inline">140–165 BPM — 4/4</span>
-          <span className="label-mono text-cream/60">↓ {t("scroll")}</span>
+          <span className="label-mono hidden text-cream/70 md:inline">140–165 BPM</span>
+          <span className="label-mono text-cream/70">↓ {t("scroll")}</span>
         </div>
       </Container>
-      <CornerMarks className="m-3 md:m-5" size="size-4" />
     </section>
   );
 }

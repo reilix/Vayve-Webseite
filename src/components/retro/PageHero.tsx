@@ -3,15 +3,14 @@ import { cn } from "@/lib/utils";
 
 /** Kopfbereich der Unterseiten: Raster, Index-Label, breite Headline. */
 export default function PageHero({
-  code,
   eyebrow,
   title,
   subtitle,
   className,
   children,
 }: {
-  /** z. B. "EV" → Label „[EV] — EVENTS“ */
-  code: string;
+  /** @deprecated wird nicht mehr angezeigt */
+  code?: string;
   eyebrow: string;
   title: string;
   subtitle?: string;
@@ -29,12 +28,12 @@ export default function PageHero({
       <div className="glow-orb right-[-10%] top-[-30%] size-[36vw] bg-primary/40" />
       <Container className="relative z-10">
         <p className="label-mono text-acid">
-          [{code}] — {eyebrow}
+          {eyebrow}
         </p>
         <h1 className="mt-5 font-display text-[clamp(2.6rem,8vw,6.5rem)] leading-[0.88] text-cream break-words">
           {title}
         </h1>
-        {subtitle && <p className="mt-6 max-w-xl text-lg text-muted">{subtitle}</p>}
+        {subtitle && <p className="mt-6 max-w-xl text-lg text-cream/75 text-pretty">{subtitle}</p>}
         {children}
       </Container>
     </section>

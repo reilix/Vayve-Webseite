@@ -32,18 +32,17 @@ export default async function ContactPage({
 
   return (
     <div>
-      <PageHero code="CT" eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
+      <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
 
       <Container className="grid grid-cols-1 gap-12 py-16 md:py-20 lg:grid-cols-[1fr_340px]">
         <div className="border border-line bg-surface">
-          <p className="label-mono border-b border-line px-6 py-3 text-cream/50">[ MSG ] — Formular</p>
           <div className="p-6 md:p-8">
             <ContactForm />
           </div>
         </div>
 
         <aside className="space-y-3">
-          <h2 className="label-mono mb-5 text-acid">[ {t("info.title")} ]</h2>
+          <h2 className="label-mono mb-5 text-acid">{t("info.title")}</h2>
           <a
             href={`mailto:${siteConfig.email}`}
             className="flex items-center gap-3 border border-line bg-surface px-5 py-4 text-cream transition-colors hover:border-acid hover:text-acid"

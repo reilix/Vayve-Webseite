@@ -53,7 +53,7 @@ export default async function GalleryPage({
 
   return (
     <div>
-      <PageHero code="GA" eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
+      <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
 
       <Container className="py-16 md:py-20">
         {images.length === 0 ? (
@@ -84,9 +84,6 @@ export default async function GalleryPage({
                   unoptimized={!src.startsWith("/")}
                   className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <figcaption className="label-mono absolute left-0 top-0 bg-background/85 px-2 py-1 text-cream/70">
-                  IMG_{String(i + 1).padStart(3, "0")}
-                </figcaption>
               </figure>
             ))}
           </div>

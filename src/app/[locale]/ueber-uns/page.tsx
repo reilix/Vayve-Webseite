@@ -1,7 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
-import { Music2, Users, Sparkles } from "lucide-react";
 import Container from "@/components/layout/Container";
 import ScrollReveal from "@/components/animation/ScrollReveal";
 import PageHero from "@/components/retro/PageHero";
@@ -28,21 +27,17 @@ export default async function AboutPage({
   setRequestLocale(locale);
   const t = await getTranslations("about");
 
-  const values = [
-    { key: "music", Icon: Music2 },
-    { key: "people", Icon: Users },
-    { key: "vibes", Icon: Sparkles },
-  ] as const;
+  const values = ["music", "people", "vibes"] as const;
 
   return (
     <div>
-      <PageHero code="AB" eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
+      <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
 
       {/* Story */}
       <section className="py-16 md:py-24">
         <Container className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="label-mono text-acid">[01] — Story</p>
+            <p className="label-mono text-acid">{locale === "en" ? "Our story" : "Unsere Geschichte"}</p>
           </div>
           <div className="space-y-6 lg:col-span-8">
             <ScrollReveal>
@@ -63,19 +58,15 @@ export default async function AboutPage({
       {/* Values */}
       <section className="border-y border-line bg-surface py-16 md:py-20">
         <Container>
-          <p className="label-mono mb-10 text-acid">[02] — Values</p>
+          <p className="label-mono mb-10 text-acid">{locale === "en" ? "What we stand for" : "Wofür wir stehen"}</p>
           <div className="grid grid-cols-1 border-l border-t border-line md:grid-cols-3">
-            {values.map(({ key, Icon }, i) => (
+            {values.map((key, i) => (
               <ScrollReveal key={key} delay={i * 0.08} className="border-b border-r border-line">
                 <div className="h-full p-8">
-                  <div className="flex items-center justify-between">
-                    <Icon className="size-8 text-acid" strokeWidth={1.5} />
-                    <span className="label-mono text-cream/35">0{i + 1}</span>
-                  </div>
-                  <h3 className="mt-8 font-display text-3xl leading-none text-cream">
+                  <h3 className="font-display text-3xl leading-none text-cream">
                     {t(`values.${key}.title`)}
                   </h3>
-                  <p className="mt-4 leading-relaxed text-cream/70">{t(`values.${key}.body`)}</p>
+                  <p className="mt-4 leading-relaxed text-cream/75 text-pretty">{t(`values.${key}.body`)}</p>
                 </div>
               </ScrollReveal>
             ))}

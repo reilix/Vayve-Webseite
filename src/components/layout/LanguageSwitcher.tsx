@@ -35,7 +35,7 @@ export default function LanguageSwitcher() {
           onClick={() => switchLocale(l)}
           className={cn(
             "cursor-pointer px-2.5 py-1.5 uppercase transition-colors duration-150",
-            locale === l ? "bg-cream text-ink" : "text-cream/60 hover:text-cream",
+            locale === l ? "bg-cream text-ink" : "text-cream/75 hover:text-cream",
           )}
         >
           {l}

@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
-/** Abschnittskopf im Flyer-Stil: „[01] — DEMNÄCHST“ + breite Headline. */
+/** Abschnittskopf: kurze Dachzeile + breite Headline. */
 export default function SectionHeader({
-  index,
   eyebrow,
   title,
   action,
   className,
 }: {
-  index: string;
+  /** @deprecated wird nicht mehr angezeigt */
+  index?: string;
   eyebrow: string;
   title: string;
   action?: React.ReactNode;
@@ -23,7 +23,7 @@ export default function SectionHeader({
     >
       <div className="min-w-0">
         <p className="label-mono text-acid">
-          [{index}] — {eyebrow}
+          {eyebrow}
         </p>
         <h2 className="mt-4 font-display text-[clamp(2.1rem,6vw,4.5rem)] leading-[0.9] text-cream">
           {title}

@@ -19,12 +19,9 @@ const STATUS_TONE: Record<string, string> = {
 export default async function EventCard({
   event,
   locale,
-  index,
 }: {
   event: EventRecord;
   locale: string;
-  /** Laufende Nummer auf der Karte (#01, #02 …) */
-  index?: number;
 }) {
   const past = isPast(event.starts_at);
   const external = !event.cover_image?.startsWith("/");
@@ -47,9 +44,9 @@ export default async function EventCard({
       )}
     >
       {/* Kopfzeile */}
-      <div className="label-mono flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 text-cream/60">
-        <span>{index ? `#${String(index).padStart(2, "0")}` : "VAYVE"}</span>
-        <span className="text-cream">{formatEventDateShort(event.starts_at, locale)}</span>
+      <div className="label-mono flex items-center justify-between gap-3 border-b border-line px-3 py-2.5">
+        <span className="font-bold text-cream">{formatEventDateShort(event.starts_at, locale)}</span>
+        <span className="truncate text-cream/70">{seriesLabel(event.series, locale)}</span>
       </div>
 
       {/* Flyer nie beschnitten (object-contain): Hochformat in 4:5, Querformat
@@ -105,14 +102,13 @@ export default async function EventCard({
 
       {/* Inhalt unter dem Flyer — überdeckt keine Flyer-Texte */}
       <div className="flex flex-1 flex-col border-t border-line p-4">
-        <p className="label-mono text-acid">{seriesLabel(event.series, locale)}</p>
-        <h3 className="mt-2 font-display text-2xl leading-[0.95] text-cream break-words">{event.title}</h3>
+        <h3 className="font-display text-2xl leading-[0.95] text-cream break-words">{event.title}</h3>
         {(event.location_name || event.city) && (
-          <p className="label-mono mt-3 text-cream/50">
+          <p className="label-mono mt-3 text-cream/70">
             {[event.location_name, event.city].filter(Boolean).join(" / ")}
           </p>
         )}
-        <span className="label-mono mt-auto pt-5 text-cream/40 transition-colors group-hover:text-acid">
+        <span className="label-mono mt-auto pt-5 text-cream/70 transition-colors group-hover:text-acid">
           → Details
         </span>
       </div>

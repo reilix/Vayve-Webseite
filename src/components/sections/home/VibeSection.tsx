@@ -11,8 +11,8 @@ export default async function VibeSection() {
       <div className="glow-orb left-[55%] top-[0%] size-[34vw] bg-violet/50" />
       <Container className="relative z-10 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="label-mono text-acid">[03] — {t("eyebrow")}</p>
-          <p className="label-mono mt-6 hidden max-w-[16rem] leading-relaxed text-cream/40 lg:block">
+          <p className="label-mono text-acid">{t("eyebrow")}</p>
+          <p className="label-mono mt-6 hidden max-w-[16rem] leading-relaxed text-cream/65 lg:block">
             Hard House / Hard Groove / Trance / Bounce — Open Air / Club / Run
           </p>
         </div>
