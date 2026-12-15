@@ -4,6 +4,10 @@ import type { EventRecord } from "@/lib/db/events";
 import { seriesLabel, ticketStatusLabel } from "@/lib/labels";
 import { formatEventDateShort, isPast } from "@/lib/datetime";
 import { cn } from "@/lib/utils";
+import { getUploadSize } from "@/lib/image-size";
+
+/** Ab diesem Seitenverhältnis (Breite/Höhe) gilt ein Flyer als Querformat. */
+const LANDSCAPE_FROM = 1.15;
 
 const STATUS_TONE: Record<string, string> = {
   on_sale: "bg-acid text-ink",
@@ -12,7 +16,7 @@ const STATUS_TONE: Record<string, string> = {
   soon: "bg-cream/15 text-cream/70",
 };
 
-export default function EventCard({
+export default async function EventCard({
   event,
   locale,
   index,
@@ -25,10 +29,22 @@ export default function EventCard({
   const past = isPast(event.starts_at);
   const external = !event.cover_image?.startsWith("/");
 
+  // Querformat bekommt eine doppelt breite Karte im eigenen Seitenverhältnis:
+  // Ein 16:9-Flyer über zwei Spalten ist fast so hoch wie ein 4:5-Flyer in
+  // einer — die Reihe bleibt ruhig, und nichts schrumpft auf Briefmarkengröße.
+  // Das Verhältnis wird auf 1,25–2,1 begrenzt; der Rest füllt der Weichzeichner.
+  const size = await getUploadSize(event.cover_image);
+  const ratio = size ? size.width / size.height : null;
+  const landscape = ratio !== null && ratio >= LANDSCAPE_FROM;
+  const boxRatio = landscape ? Math.min(2.1, Math.max(1.25, ratio)) : 4 / 5;
+
   return (
     <Link
       href={{ pathname: "/events/[slug]", params: { slug: event.slug } }}
-      className="group relative flex flex-col border border-line bg-surface transition-[transform,box-shadow,border-color] duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:border-acid hover:shadow-[var(--shadow-hard-acid)]"
+      className={cn(
+        "group relative flex flex-col border border-line bg-surface transition-[transform,box-shadow,border-color] duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:border-acid hover:shadow-[var(--shadow-hard-acid)]",
+        landscape && "sm:col-span-2",
+      )}
     >
       {/* Kopfzeile */}
       <div className="label-mono flex items-center justify-between gap-3 border-b border-line px-3 py-2.5 text-cream/60">
@@ -36,9 +52,10 @@ export default function EventCard({
         <span className="text-cream">{formatEventDateShort(event.starts_at, locale)}</span>
       </div>
 
-      {/* Flyer im 4:5-Format, nie beschnitten (object-contain). Freie Ränder
-          füllt eine weichgezeichnete Mini-Kopie — 64 px reichen dafür. */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-base">
+      {/* Flyer nie beschnitten (object-contain): Hochformat in 4:5, Querformat
+          im eigenen Verhältnis. Freie Ränder füllt eine weichgezeichnete
+          Mini-Kopie — 64 px reichen dafür. */}
+      <div className="relative w-full overflow-hidden bg-base" style={{ aspectRatio: boxRatio }}>
         {event.cover_image ? (
           <>
             <Image
@@ -54,7 +71,11 @@ export default function EventCard({
               src={event.cover_image}
               alt={event.title}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes={
+                landscape
+                  ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 66vw"
+                  : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              }
               unoptimized={external}
               className={cn(
                 "object-contain transition-transform duration-500 group-hover:scale-[1.03]",
