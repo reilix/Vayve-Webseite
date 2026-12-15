@@ -96,7 +96,7 @@ export default async function EventDetailPage({
                 src={ev.cover_image}
                 alt={ev.title}
                 fetchPriority="high"
-                className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full border border-line shadow-[8px_8px_0_0_var(--color-acid)] md:mx-0"
+                className="block h-auto max-h-[70vh] w-auto max-w-full self-center border border-line object-contain shadow-[8px_8px_0_0_var(--color-acid)] md:self-start"
               />
             )}
             <div className="min-w-0">
