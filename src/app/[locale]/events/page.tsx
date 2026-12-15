@@ -53,7 +53,7 @@ export default async function EventsPage({
                   <span className="inline-block size-2 animate-blink rounded-full bg-acid" />
                   {t("upcomingTitle")} — {String(upcoming.length).padStart(2, "0")}
                 </h2>
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-flow-row-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {upcoming.map((ev, i) => (
                     <EventCard key={ev.id} event={ev} locale={locale} index={i + 1} />
                   ))}
