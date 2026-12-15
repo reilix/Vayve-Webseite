@@ -3,7 +3,6 @@ import { siteConfig } from "@/lib/constants";
 import Container from "@/components/layout/Container";
 import InstagramIcon from "@/components/brand/InstagramIcon";
 import YouTubeIcon from "@/components/brand/YouTubeIcon";
-import CornerMarks from "@/components/retro/CornerMarks";
 
 export default async function InstagramCTA() {
   const t = await getTranslations("home.instagram");
@@ -14,9 +13,8 @@ export default async function InstagramCTA() {
         <div className="bg-hazard p-2">
           <div className="relative overflow-hidden bg-background px-6 py-14 text-center md:px-16 md:py-20">
             <div className="absolute inset-0 bg-grid opacity-60" />
-            <CornerMarks className="m-4" />
             <div className="relative z-10">
-              <p className="label-mono text-acid">[04] — Social</p>
+              <p className="label-mono text-acid">Social</p>
               <h2 className="mt-5 font-display text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.9] text-cream">
                 {t("title")}
               </h2>

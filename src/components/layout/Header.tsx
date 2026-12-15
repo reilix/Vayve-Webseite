@@ -51,20 +51,17 @@ export default function Header() {
           </Link>
 
           <nav className="hidden items-center lg:flex">
-            {navLinks.map((link, i) => {
+            {navLinks.map((link) => {
               const active = isActive(pathname, link.href);
               return (
                 <Link
                   key={link.key}
                   href={link.href}
                   className={cn(
-                    "label-mono group flex items-center gap-1.5 px-3.5 py-2 transition-colors",
-                    active ? "text-acid" : "text-cream/65 hover:text-cream",
+                    "label-mono nav-link px-3.5 py-2 transition-colors",
+                    active ? "text-acid" : "text-cream/80 hover:text-cream",
                   )}
                 >
-                  <span className={cn("text-[0.6rem]", active ? "text-acid" : "text-cream/30")}>
-                    0{i + 1}
-                  </span>
                   {t(link.key)}
                 </Link>
               );

@@ -23,7 +23,7 @@ export default function Footer() {
             <Link href="/" aria-label="VAYVE">
               <Logo className="h-12" />
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/55">{t("tagline")}</p>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/70">{t("tagline")}</p>
             <div className="mt-6 flex gap-2">
               <a
                 href={siteConfig.social.instagram}
@@ -48,27 +48,27 @@ export default function Footer() {
 
           {/* Navigation */}
           <div className="lg:col-span-3">
-            <h4 className="label-mono mb-5 text-acid">[ {t("navigation")} ]</h4>
+            <h4 className="label-mono mb-5 text-acid">{t("navigation")}</h4>
             <nav className="flex flex-col gap-2.5">
               {navLinks.map((link) => (
                 <Link
                   key={link.key}
                   href={link.href}
-                  className="label-mono text-cream/60 transition-colors hover:text-cream"
+                  className="label-mono text-cream/75 transition-colors hover:text-acid"
                 >
-                  → {tNav(link.key)}
+                  {tNav(link.key)}
                 </Link>
               ))}
-              <Link href="/tickets" className="label-mono text-cream/60 transition-colors hover:text-cream">
-                → {tNav("tickets")}
+              <Link href="/tickets" className="label-mono text-cream/75 transition-colors hover:text-acid">
+                {tNav("tickets")}
               </Link>
             </nav>
           </div>
 
           {/* Kontakt */}
           <div className="lg:col-span-4">
-            <h4 className="label-mono mb-5 text-acid">[ {t("contact")} ]</h4>
-            <div className="flex flex-col gap-2.5 text-sm text-cream/60">
+            <h4 className="label-mono mb-5 text-acid">{t("contact")}</h4>
+            <div className="flex flex-col gap-2.5 text-sm text-cream/75">
               <a href={`mailto:${siteConfig.email}`} className="transition-colors hover:text-cream">
                 {siteConfig.email}
               </a>
@@ -76,7 +76,6 @@ export default function Footer() {
               <span>
                 {legal.street}, {legal.zipCity}
               </span>
-              <span className="label-mono mt-3 text-cream/35">53.5511° N / 9.9937° E</span>
             </div>
           </div>
         </div>
@@ -91,8 +90,8 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 md:flex-row md:items-center">
-          <p className="label-mono text-cream/45">{t("copyright", { year: new Date().getFullYear() })}</p>
-          <div className="label-mono flex flex-wrap items-center gap-5 text-cream/55">
+          <p className="label-mono text-cream/65">{t("copyright", { year: new Date().getFullYear() })}</p>
+          <div className="label-mono flex flex-wrap items-center gap-5 text-cream/75">
             <Link href="/impressum" className="transition-colors hover:text-cream">
               {t("imprint")}
             </Link>

@@ -36,7 +36,7 @@ export default async function SetsPage({
 
   return (
     <div>
-      <PageHero code="TV" eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")}>
+      <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")}>
         <a
           href={YT_CHANNEL_URL}
           target="_blank"

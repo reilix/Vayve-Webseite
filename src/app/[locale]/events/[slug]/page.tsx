@@ -12,6 +12,7 @@ import {
 } from "@/lib/datetime";
 import Container from "@/components/layout/Container";
 import WeeztixEmbed from "@/components/tickets/WeeztixEmbed";
+import { getUploadSize } from "@/lib/image-size";
 
 // Inhalte aus der Datenbank: nicht beim Build vorrendern (dort gäbe es nur
 // die Seed-Daten der Build-DB), sondern beim ersten Aufruf rendern und dann
@@ -58,12 +59,86 @@ export default async function EventDetailPage({
     ? ev.lineup.split(/[,\n]/).map((s) => s.trim()).filter(Boolean)
     : [];
 
+  // Querformat-Flyer stehen in voller Breite über den Infos, Hochformat
+  // daneben — so sind Datum, Ort und Ticket-Button auf dem Desktop sofort
+  // sichtbar, ohne an einem großen Flyer vorbeizuscrollen.
+  const size = await getUploadSize(ev.cover_image);
+  const landscape = size ? size.width / size.height >= 1.15 : false;
+  const onSale = ev.ticket_status === "on_sale" && !!ev.ticket_url;
+  const hasBody = lineup.length > 0 || !!description;
+
+  const info = (
+    <div className="min-w-0">
+      <p className="label-mono text-acid">{seriesLabel(ev.series, locale)}</p>
+      <h1 className="mt-4 font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] text-cream break-words text-balance">
+        {ev.title}
+      </h1>
+      {past && (
+        <p className="label-mono mt-5 inline-block border border-dashed border-line px-4 py-2 text-cream/75">
+          {t("past")}
+        </p>
+      )}
+
+      <dl className="mt-8 grid gap-5 border-t border-line pt-6 sm:grid-cols-2">
+        <Detail label={t("when")}>
+          {formatEventDate(ev.starts_at, locale)}
+          <span className="block font-normal text-cream/75">
+            {formatEventTime(ev.starts_at, locale)}
+            {ev.doors ? ` · ${t("doors")} ${ev.doors}` : ""}
+          </span>
+        </Detail>
+        {(ev.location_name || ev.city) && (
+          <Detail label={t("where")}>
+            {ev.location_name}
+            {ev.city && <span className="block font-normal text-cream/75">{ev.city}</span>}
+          </Detail>
+        )}
+        {ev.genres && <Detail label={t("genres")}>{ev.genres}</Detail>}
+        {ev.price_info && <Detail label={t("price")}>{ev.price_info}</Detail>}
+      </dl>
+
+      {!past && (
+        <div className="mt-8">
+          {onSale ? (
+            <a href="#tickets" className="btn-hard btn-acid w-full sm:w-auto">
+              {ticketStatusLabel("on_sale", locale)} ↓
+            </a>
+          ) : (
+            <span
+              className={
+                ev.ticket_status === "free"
+                  ? "btn-hard w-full border-mint bg-mint text-ink sm:w-auto"
+                  : "btn-hard w-full border-line text-cream/75 sm:w-auto"
+              }
+            >
+              {ticketStatusLabel(ev.ticket_status, locale)}
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+
+  const flyer = ev.cover_image ? (
+    // Natürliches Seitenverhältnis, nie gestreckt: self-start statt stretch.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={ev.cover_image}
+      alt={ev.title}
+      fetchPriority="high"
+      className={
+        landscape
+          ? "block h-auto max-h-[70vh] w-auto max-w-full self-start border border-line object-contain shadow-[8px_8px_0_0_var(--color-acid)]"
+          : "block h-auto max-h-[78vh] w-auto max-w-full self-center border border-line object-contain shadow-[8px_8px_0_0_var(--color-acid)] lg:self-start"
+      }
+    />
+  ) : null;
+
   return (
     <article className="pt-16 md:pt-[72px]">
-      {/* Cover — der Flyer wird immer vollständig gezeigt (kein Beschnitt).
-          Dahinter liegt eine weichgezeichnete Kopie als Atmosphäre, die bei
-          jedem Seitenverhältnis und jeder Bildschirmbreite den Raum füllt. */}
-      <section className="scanlines relative overflow-hidden border-b border-line">
+      {/* Kopf: Flyer + Eckdaten. Dahinter eine weichgezeichnete Kopie des
+          Flyers als Atmosphäre. */}
+      <section className="relative overflow-hidden border-b border-line">
         {ev.cover_image ? (
           <Image
             src={ev.cover_image}
@@ -72,129 +147,70 @@ export default async function EventDetailPage({
             fill
             sizes="128px"
             unoptimized={!ev.cover_image.startsWith("/")}
-            className="scale-125 object-cover opacity-45 blur-3xl"
+            className="scale-125 object-cover opacity-40 blur-3xl"
           />
         ) : (
           <div className="absolute inset-0 bg-grid" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/70 to-background" />
 
-        <Container className="relative z-10 pt-8 pb-10 md:pt-12">
+        <Container className="relative z-10 pt-8 pb-14 md:pt-12 md:pb-20">
           <Link
             href="/events"
-            className="label-mono mb-8 inline-block border border-line px-3 py-2 text-cream/70 transition-colors hover:border-acid hover:text-acid"
+            className="label-mono mb-8 inline-block border border-line px-3 py-2 text-cream/80 transition-colors hover:border-acid hover:text-acid"
           >
             ← {t("back")}
           </Link>
 
-          <div className="flex flex-col gap-8">
-            {ev.cover_image && (
-              // Natürliches Seitenverhältnis: begrenzt durch Breite und Höhe,
-              // damit Hoch- wie Querformat komplett sichtbar bleiben.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={ev.cover_image}
-                alt={ev.title}
-                fetchPriority="high"
-                className="block h-auto max-h-[70vh] w-auto max-w-full self-center border border-line object-contain shadow-[8px_8px_0_0_var(--color-acid)] md:self-start"
-              />
-            )}
-            <div className="min-w-0">
-              <p className="label-mono text-acid">
-                [EV] — {seriesLabel(ev.series, locale)}
-              </p>
-              <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,6.5rem)] leading-[0.88] text-cream break-words">
-                {ev.title}
-              </h1>
+          {landscape || !flyer ? (
+            <div className="flex flex-col gap-10">
+              {flyer}
+              <div className="max-w-4xl">{info}</div>
             </div>
-          </div>
+          ) : (
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-14">
+              <div className="flex flex-col">{flyer}</div>
+              <div className="lg:pt-2">{info}</div>
+            </div>
+          )}
         </Container>
       </section>
 
-      <Container className="grid grid-cols-1 gap-12 py-16 lg:grid-cols-[1fr_360px]">
-        {/* Line-up + Beschreibung — min-w-0 verhindert, dass lange Inhalte
-            (z. B. eingebettete Player-URLs) die Grid-Spalte über den Screen
-            hinaus aufblähen und die Info-Card wegschieben. */}
-        <div className="min-w-0">
-          {past && (
-            <p className="label-mono mb-8 inline-block border border-dashed border-line px-4 py-2 text-cream/60">
-              {t("past")}
-            </p>
-          )}
-
-          {/* Line-up steht oben — in der Szene relevanter als der Fließtext */}
-          {lineup.length > 0 && (
-            <div className="mb-10">
-              <h2 className="label-mono mb-5 text-acid">▸ {t("lineup")}</h2>
-              <div className="flex flex-wrap gap-2">
-                {lineup.map((act) => (
-                  <span
-                    key={act}
-                    className="border border-line bg-surface px-4 py-2.5 font-display text-lg text-cream md:text-xl"
-                  >
-                    {act}
-                  </span>
-                ))}
+      {hasBody && (
+        <Container className="py-16 md:py-20">
+          {/* min-w-0: lange Inhalte (z. B. eingebettete Player) dürfen die
+              Spalte nicht über den Bildschirm hinaus aufblähen. */}
+          <div className="min-w-0 max-w-3xl">
+            {/* Line-up zuerst — in der Szene relevanter als der Fließtext */}
+            {lineup.length > 0 && (
+              <div className="mb-12">
+                <h2 className="label-mono mb-5 text-acid">{t("lineup")}</h2>
+                <div className="flex flex-wrap gap-2">
+                  {lineup.map((act) => (
+                    <span
+                      key={act}
+                      className="border border-line bg-surface px-4 py-2.5 font-display text-lg text-cream md:text-xl"
+                    >
+                      {act}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-
-          {description && <EventDescription html={description} />}
-        </div>
-
-        {/* Details-Card */}
-        <aside className="h-fit border border-line bg-surface lg:sticky lg:top-28">
-          <p className="label-mono border-b border-line px-5 py-3 text-cream/50">[ {t("details")} ]</p>
-          <dl className="space-y-5 p-5">
-            <Detail label={t("when")}>
-              {formatEventDate(ev.starts_at, locale)}
-              <span className="block text-cream/60">
-                {formatEventTime(ev.starts_at, locale)}
-                {ev.doors ? ` · ${t("doors")} ${ev.doors}` : ""}
-              </span>
-            </Detail>
-            {(ev.location_name || ev.city) && (
-              <Detail label={t("where")}>
-                {ev.location_name}
-                {ev.city && <span className="block text-cream/60">{ev.city}</span>}
-              </Detail>
             )}
-            {ev.genres && <Detail label={t("genres")}>{ev.genres}</Detail>}
-            {ev.price_info && <Detail label={t("price")}>{ev.price_info}</Detail>}
-          </dl>
 
-          <div className="border-t border-line p-5">
-            {ev.ticket_status === "on_sale" && ev.ticket_url ? (
-              <a
-                href="#tickets"
-                className="btn-hard btn-acid w-full"
-              >
-                {ticketStatusLabel("on_sale", locale)} ↓
-              </a>
-            ) : (
-              <span
-                className={
-                  ev.ticket_status === "free"
-                    ? "btn-hard w-full border-mint bg-mint text-ink"
-                    : "btn-hard w-full border-line text-cream/60"
-                }
-              >
-                {ticketStatusLabel(ev.ticket_status, locale)}
-              </span>
-            )}
+            {description && <EventDescription html={description} />}
           </div>
-        </aside>
-      </Container>
+        </Container>
+      )}
 
       {/* Tickets direkt auf der Event-Seite kaufen (Weeztix-iframe, mit fbclid) */}
-      {ev.ticket_status === "on_sale" && ev.ticket_url && (
+      {onSale && !past && (
         <section id="tickets" className="scroll-mt-24 border-t border-line bg-surface">
           <Container className="py-16">
-            <p className="label-mono text-acid">[TX] — Weeztix</p>
-            <h2 className="mb-8 mt-4 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[0.9] text-cream">
+            <h2 className="mb-8 font-display text-[clamp(2rem,5vw,3.5rem)] leading-[0.9] text-cream">
               Tickets
             </h2>
-            <WeeztixEmbed url={ev.ticket_url} />
+            <WeeztixEmbed url={ev.ticket_url!} />
           </Container>
         </section>
       )}

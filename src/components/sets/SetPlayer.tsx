@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import CornerMarks from "@/components/retro/CornerMarks";
 
 export type PlayerSet = {
   id: string;
@@ -31,8 +30,6 @@ export default function SetPlayer({ sets, labels }: { sets: PlayerSet[]; labels:
   const active = sets.find((s) => s.id === activeId) ?? sets[0];
   if (!active) return null;
 
-  const activeIndex = sets.indexOf(active);
-
   function select(id: string) {
     setActiveId(id);
     setPlaying(true);
@@ -51,7 +48,6 @@ export default function SetPlayer({ sets, labels }: { sets: PlayerSet[]; labels:
                   playing ? "animate-blink bg-primary" : "bg-cream/30",
                 )}
               />
-              <span className="shrink-0">CH-{String(activeIndex + 1).padStart(2, "0")}</span>
               <span className="truncate text-cream">
                 {playing ? `${labels.nowPlaying}: ` : ""}
                 {active.title}
@@ -85,7 +81,6 @@ export default function SetPlayer({ sets, labels }: { sets: PlayerSet[]; labels:
                   className="absolute inset-0 size-full object-cover opacity-80 transition-[opacity,transform] duration-500 group-hover:scale-[1.02] group-hover:opacity-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
-                <CornerMarks className="m-4" />
                 <span className="absolute inset-0 z-10 flex items-center justify-center">
                   <span className="btn-hard btn-acid pointer-events-none">▶ {labels.play}</span>
                 </span>
@@ -98,14 +93,14 @@ export default function SetPlayer({ sets, labels }: { sets: PlayerSet[]; labels:
             )}
           </div>
         </div>
-        <p className="label-mono mt-3 text-cream/40">{labels.consent}</p>
+        <p className="label-mono mt-3 text-cream/60">{labels.consent}</p>
       </div>
 
       {/* Warteschlange */}
       <div className="min-w-0 lg:col-span-4">
-        <p className="label-mono mb-3 text-cream/50">▸ {labels.queue}</p>
+        <p className="label-mono mb-3 text-cream/70">{labels.queue}</p>
         <ol className="max-h-[34rem] divide-y divide-line overflow-y-auto border border-line">
-          {sets.map((s, i) => {
+          {sets.map((s) => {
             const isActive = s.id === active.id;
             return (
               <li key={s.id}>
@@ -117,16 +112,13 @@ export default function SetPlayer({ sets, labels }: { sets: PlayerSet[]; labels:
                     isActive ? "bg-acid text-ink" : "bg-surface hover:bg-surface-2",
                   )}
                 >
-                  <span className={cn("label-mono w-7 shrink-0", isActive ? "text-ink" : "text-cream/40")}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span className="relative aspect-video w-24 shrink-0 overflow-hidden bg-base">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.thumb} alt="" loading="lazy" className="size-full object-cover" />
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-bold">{s.title}</span>
-                    <span className={cn("label-mono mt-1 block", isActive ? "text-ink/70" : "text-cream/45")}>
+                    <span className={cn("label-mono mt-1 block", isActive ? "text-ink/75" : "text-cream/65")}>
                       {isActive && playing ? `▶ ${labels.nowPlaying}` : s.date}
                     </span>
                   </span>

@@ -22,7 +22,7 @@ export default async function AgbPage({
   return (
     <div className="pt-32 md:pt-40 pb-24">
       <Container>
-        <p className="label-mono text-acid">[LG] — Legal</p>
+        <p className="label-mono text-acid">Rechtliches</p>
         <h1 className="mt-5 font-display text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.9] text-cream break-words">
           AGB
         </h1>

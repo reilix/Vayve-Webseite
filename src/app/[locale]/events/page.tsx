@@ -38,7 +38,7 @@ export default async function EventsPage({
 
   return (
     <div>
-      <PageHero code="EV" eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
+      <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
 
       <Container className="py-16 md:py-20">
         {upcoming.length === 0 && past.length === 0 ? (
@@ -51,11 +51,11 @@ export default async function EventsPage({
               <div className="mb-20">
                 <h2 className="label-mono mb-8 flex items-center gap-3 text-acid">
                   <span className="inline-block size-2 animate-blink rounded-full bg-acid" />
-                  {t("upcomingTitle")} — {String(upcoming.length).padStart(2, "0")}
+                  {t("upcomingTitle")}
                 </h2>
                 <div className="grid grid-flow-row-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {upcoming.map((ev, i) => (
-                    <EventCard key={ev.id} event={ev} locale={locale} index={i + 1} />
+                  {upcoming.map((ev) => (
+                    <EventCard key={ev.id} event={ev} locale={locale} />
                   ))}
                 </div>
               </div>
@@ -63,8 +63,8 @@ export default async function EventsPage({
 
             {past.length > 0 && (
               <div>
-                <h2 className="label-mono mb-8 border-t border-line pt-5 text-cream/45">
-                  {t("pastTitle")} — {String(past.length).padStart(2, "0")}
+                <h2 className="label-mono mb-8 border-t border-line pt-5 text-cream/70">
+                  {t("pastTitle")}
                 </h2>
                 <div className="grid grid-cols-1 gap-6 opacity-85 sm:grid-cols-2 lg:grid-cols-3">
                   {past.map((ev) => (

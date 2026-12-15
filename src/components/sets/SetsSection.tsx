@@ -26,7 +26,6 @@ export default async function SetsSection({ locale }: { locale: string }) {
     <section className="relative py-20 md:py-28">
       <Container>
         <SectionHeader
-          index="02"
           eyebrow={t("eyebrow")}
           title={t("title")}
           action={

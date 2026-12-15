@@ -28,7 +28,7 @@ export default async function TicketsPage({
 
   return (
     <div>
-      <PageHero code="TX" eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
+      <PageHero eyebrow={t("hero.eyebrow")} title={t("hero.title")} subtitle={t("hero.subtitle")} />
 
       <Container className="py-12 md:py-16">
         {/* `?to=<weeztix-url>` liest die Komponente im Browser — so bleibt die Seite statisch. */}
