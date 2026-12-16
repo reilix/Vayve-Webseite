@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { listEvents } from "@/lib/db/events";
 import { siteConfig } from "@/lib/constants";
@@ -13,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "gallery.hero" });
-  return { title: t("title"), description: t("subtitle") };
+  return pageMetadata({ path: "/galerie", locale, title: t("title"), description: t("subtitle") });
 }
 
 // Inhalte aus der Datenbank: nicht beim Build vorrendern (dort gäbe es nur

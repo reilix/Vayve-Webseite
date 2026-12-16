@@ -48,7 +48,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div className="lg:col-span-3">
-            <h4 className="label-mono mb-5 text-acid">{t("navigation")}</h4>
+            <h2 className="label-mono mb-5 text-acid">{t("navigation")}</h2>
             <nav className="flex flex-col gap-2.5">
               {navLinks.map((link) => (
                 <Link
@@ -67,7 +67,7 @@ export default function Footer() {
 
           {/* Kontakt */}
           <div className="lg:col-span-4">
-            <h4 className="label-mono mb-5 text-acid">{t("contact")}</h4>
+            <h2 className="label-mono mb-5 text-acid">{t("contact")}</h2>
             <div className="flex flex-col gap-2.5 text-sm text-cream/75">
               <a href={`mailto:${siteConfig.email}`} className="transition-colors hover:text-cream">
                 {siteConfig.email}

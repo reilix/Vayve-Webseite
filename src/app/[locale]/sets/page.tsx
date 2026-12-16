@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getLatestSets, YT_CHANNEL_URL } from "@/lib/youtube";
 import Container from "@/components/layout/Container";
 import PageHero from "@/components/retro/PageHero";
@@ -14,7 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "sets.hero" });
-  return { title: t("title"), description: t("subtitle") };
+  return pageMetadata({ path: "/sets", locale, title: t("title"), description: t("subtitle") });
 }
 
 // Feed wird stündlich neu geholt; die Seite selbst nicht beim Build rendern.

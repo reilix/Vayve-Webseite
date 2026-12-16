@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import Container from "@/components/layout/Container";
 import ScrollReveal from "@/components/animation/ScrollReveal";
@@ -15,7 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about.hero" });
-  return { title: t("title"), description: t("subtitle") };
+  return pageMetadata({ path: "/ueber-uns", locale, title: t("title"), description: t("subtitle") });
 }
 
 export default async function AboutPage({

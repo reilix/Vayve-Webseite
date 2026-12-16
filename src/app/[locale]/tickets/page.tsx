@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Container from "@/components/layout/Container";
 import PageHero from "@/components/retro/PageHero";
 import WeeztixEmbed from "@/components/tickets/WeeztixEmbed";
@@ -14,7 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "tickets.hero" });
-  return { title: t("title"), description: t("subtitle") };
+  return pageMetadata({ path: "/tickets", locale, title: t("title"), description: t("subtitle") });
 }
 
 export default async function TicketsPage({
