@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Host: https://vayve.de
+Sitemap: https://vayve.de/sitemap.xml

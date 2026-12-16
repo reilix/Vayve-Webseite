@@ -1,0 +1,17 @@
+{
+  "node": {
+    "6079ab0e75b89d7de66e192e995b7cf5c0312df074": {
+      "workers": {
+        "app/[locale]/kontakt/page": {
+          "moduleId": 77463,
+          "async": false,
+          "exportedName": "submitContactAction",
+          "filename": "src/app/[locale]/kontakt/actions.ts"
+        }
+      },
+      "exportedName": "submitContactAction",
+      "filename": "src/app/[locale]/kontakt/actions.ts"
+    }
+  },
+  "edge": {}
+}

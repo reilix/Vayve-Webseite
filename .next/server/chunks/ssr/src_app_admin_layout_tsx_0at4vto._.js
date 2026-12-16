@@ -1,0 +1,3 @@
+module.exports=[36102,a=>{"use strict";var b=a.i(7997),c=a.i(94079);a.s(["default",0,function({children:a}){return(0,b.jsx)("html",{lang:"de",className:`${c.fontClasses} h-full`,suppressHydrationWarning:!0,children:(0,b.jsx)("body",{className:"flex min-h-full flex-col antialiased",children:(0,b.jsx)("div",{className:"min-h-screen bg-[#100722] text-cream",children:a})})})},"metadata",0,{title:"VAYVE Admin",robots:{index:!1,follow:!1}}])},44067,a=>{a.n(a.i(36102))}];
+
+//# sourceMappingURL=src_app_admin_layout_tsx_0at4vto._.js.map
