@@ -118,6 +118,56 @@ body {
   font-size: 0.82rem;
 }
 
+/* Handy-Menü: Vorhang von oben, Links gleiten gestaffelt herein */
+.mobile-nav {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 350ms cubic-bezier(0.7, 0, 0.3, 1),
+    visibility 0s linear 350ms;
+}
+.mobile-nav[data-open="true"] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition:
+    clip-path 350ms cubic-bezier(0.7, 0, 0.3, 1),
+    visibility 0s;
+}
+.mobile-nav-item {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+.mobile-nav[data-open="true"] .mobile-nav-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* Einblenden beim Scrollen — rein in CSS, vom Browser an den Scroll
+   gekoppelt. Ohne Unterstützung (oder bei reduzierter Bewegung) ist der
+   Inhalt einfach sofort sichtbar. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Kontur-Schrift für Füll-Wörter in großen Headlines */
 .text-outline {
   color: transparent;

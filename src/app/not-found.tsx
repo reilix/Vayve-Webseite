@@ -1,19 +1,13 @@
-import Link from "next/link";
+import { fontClasses } from "@/lib/fonts";
+import NotFoundContent from "@/components/layout/NotFoundContent";
 
+/** Unbekannte URLs außerhalb der Sprachrouten — eigenes <html>, da das Root-Layout keins rendert. */
 export default function NotFound() {
   return (
-    <div className="scanlines relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4">
-      <div className="absolute inset-0 bg-grid" />
-      <div className="relative z-10 text-center">
-        <p className="label-mono text-acid">Fehler 404</p>
-        <h1 className="text-rgb animate-glitch mt-6 font-display text-[clamp(6rem,22vw,14rem)] leading-none text-cream">
-          404
-        </h1>
-        <p className="label-mono mt-6 text-cream/60">Seite nicht gefunden / Page not found</p>
-        <Link href="/" className="btn-hard btn-acid mt-10">
-          ← Zur Startseite
-        </Link>
-      </div>
-    </div>
+    <html lang="de" className={`${fontClasses} h-full`}>
+      <body className="flex min-h-full flex-col antialiased">
+        <NotFoundContent />
+      </body>
+    </html>
   );
 }
