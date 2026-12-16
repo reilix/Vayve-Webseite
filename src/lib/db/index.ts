@@ -48,6 +48,16 @@ CREATE TABLE IF NOT EXISTS submissions (
   created_at  TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS bio_links (
+  id          TEXT PRIMARY KEY,
+  label       TEXT NOT NULL,
+  url         TEXT NOT NULL,
+  highlight   INTEGER NOT NULL DEFAULT 0,
+  active      INTEGER NOT NULL DEFAULT 1,
+  position    INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS meta (
   key   TEXT PRIMARY KEY,
   value TEXT

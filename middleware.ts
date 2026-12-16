@@ -29,6 +29,9 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/admin/login", request.url));
   }
 
+  // === Link in Bio: eigene Seite ohne Sprachpräfix ===
+  if (pathname === "/links") return NextResponse.next();
+
   // === Öffentliche Seite: next-intl ===
   return intlMiddleware(request);
 }
