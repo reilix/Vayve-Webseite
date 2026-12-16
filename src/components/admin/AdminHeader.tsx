@@ -8,6 +8,14 @@ export default function AdminHeader() {
         <Link href="/admin" className="font-display text-xl font-extrabold tracking-tight text-cream">
           VAYVE <span className="text-primary">Admin</span>
         </Link>
+        <nav className="flex items-center gap-1 text-sm">
+          <Link href="/admin" className="rounded-full px-3 py-1.5 text-cream hover:bg-white/5 transition-colors">
+            Events
+          </Link>
+          <Link href="/admin/links" className="rounded-full px-3 py-1.5 text-cream hover:bg-white/5 transition-colors">
+            Link in Bio
+          </Link>
+        </nav>
         <div className="flex items-center gap-4">
           <Link href="/" className="text-sm text-muted hover:text-cream transition-colors">
             Zur Website
