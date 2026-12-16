@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Mail } from "lucide-react";
 import { siteConfig } from "@/lib/constants";
 import Container from "@/components/layout/Container";
@@ -18,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact.hero" });
-  return { title: t("title"), description: t("subtitle") };
+  return pageMetadata({ path: "/kontakt", locale, title: t("title"), description: t("subtitle") });
 }
 
 export default async function ContactPage({

@@ -1,18 +1,11 @@
 import type { MetadataRoute } from "next";
 import { listEvents } from "@/lib/db/events";
 import { routing } from "@/i18n/routing";
-import { pageUrl } from "@/lib/seo";
+import { pageUrl, localizedPath as localized, type RoutePath as Path } from "@/lib/seo";
 
 // Events kommen aus der Datenbank — die Build-DB kennt nur Seed-Daten.
 export const dynamic = "force-dynamic";
 
-type Path = keyof typeof routing.pathnames;
-
-/** Pfad je Sprache, z. B. /ueber-uns ↔ /about. */
-function localized(path: Path, locale: string): string {
-  const entry = routing.pathnames[path];
-  return typeof entry === "string" ? entry : entry[locale as "de" | "en"];
-}
 
 function entry(path: Path, opts: Partial<MetadataRoute.Sitemap[number]> = {}) {
   return {

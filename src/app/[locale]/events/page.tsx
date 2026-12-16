@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { listUpcoming, listPast } from "@/lib/db/events";
 import EventCard from "@/components/events/EventCard";
 import Container from "@/components/layout/Container";
@@ -12,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "events.hero" });
-  return { title: t("title"), description: t("subtitle") };
+  return pageMetadata({ path: "/events", locale, title: t("title"), description: t("subtitle") });
 }
 
 // Inhalte aus der Datenbank: nicht beim Build vorrendern (dort gäbe es nur

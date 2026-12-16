@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vayve.de"),
@@ -24,7 +25,10 @@ export const metadata: Metadata = {
     url: "https://vayve.de",
     siteName: "VAYVE",
     type: "website",
+    locale: "de_DE",
+    images: [OG_IMAGE],
   },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 /**

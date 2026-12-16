@@ -1,5 +1,7 @@
 import type { EventRecord } from "@/lib/db/events";
+import type { Metadata } from "next";
 import { siteConfig } from "@/lib/constants";
+import { routing } from "@/i18n/routing";
 
 export const SITE_URL = siteConfig.url;
 
@@ -11,6 +13,17 @@ export function pageUrl(path: string, locale: string): string {
 
 export function absoluteUrl(src: string): string {
   return src.startsWith("http") ? src : `${SITE_URL}${src}`;
+}
+
+/**
+ * Flyer für Link-Vorschauen: hochgeladene Bilder über die Bildoptimierung
+ * auf 1080 px verkleinert — Druckdateien mit mehreren MB zeigen WhatsApp
+ * und Co. sonst oft gar nicht an. Ohne WebP im Accept-Header (Crawler)
+ * liefert Next das Ursprungsformat.
+ */
+export function shareImageUrl(src: string): string {
+  if (!src.startsWith("/uploads/")) return absoluteUrl(src);
+  return `${SITE_URL}/_next/image?url=${encodeURIComponent(src)}&w=1080&q=75`;
 }
 
 /** Fließtext aus der Beschreibung — sie darf im Admin eingebettetes HTML enthalten. */
@@ -85,4 +98,55 @@ export function eventJsonLd(ev: EventRecord, locale: string) {
 /** JSON für ein <script type="application/ld+json">; "<" entwertet, damit kein Titel das Script beendet. */
 export function jsonLdHtml(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+/** Vorschaubild für geteilte Links (public/og.jpg, 1200 × 630). */
+export const OG_IMAGE = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: "VAYVE — Good Vibe Raves in Hamburg: Gute Musik. Gute Leute. Gute Vibes.",
+};
+
+export type RoutePath = keyof typeof routing.pathnames;
+
+/** Pfad je Sprache, z. B. /ueber-uns ↔ /about. */
+export function localizedPath(path: RoutePath, locale: string): string {
+  const entry = routing.pathnames[path];
+  return typeof entry === "string" ? entry : entry[locale as "de" | "en"];
+}
+
+/**
+ * Metadaten einer Inhaltsseite: Titel, Beschreibung, Canonical, hreflang und
+ * Vorschau für geteilte Links. Ein eigener openGraph-Block ersetzt den des
+ * Root-Layouts vollständig — deshalb steht das Bild hier noch einmal.
+ */
+export function pageMetadata(opts: {
+  path: RoutePath;
+  locale: string;
+  title: string;
+  description: string;
+}): Metadata {
+  const { path, locale, title, description } = opts;
+  const url = pageUrl(localizedPath(path, locale), locale);
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: Object.fromEntries(
+        routing.locales.map((l) => [l, pageUrl(localizedPath(path, l), l)]),
+      ),
+    },
+    openGraph: {
+      title: `${title} | VAYVE`,
+      description,
+      url,
+      siteName: "VAYVE",
+      type: "website",
+      locale: locale === "en" ? "en_GB" : "de_DE",
+      images: [OG_IMAGE],
+    },
+    twitter: { card: "summary_large_image", title: `${title} | VAYVE`, description, images: [OG_IMAGE.url] },
+  };
 }

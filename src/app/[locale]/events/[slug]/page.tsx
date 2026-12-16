@@ -13,7 +13,7 @@ import {
 import Container from "@/components/layout/Container";
 import WeeztixEmbed from "@/components/tickets/WeeztixEmbed";
 import { getUploadSize } from "@/lib/image-size";
-import { eventJsonLd, jsonLdHtml, pageUrl, absoluteUrl } from "@/lib/seo";
+import { eventJsonLd, jsonLdHtml, pageUrl, shareImageUrl, OG_IMAGE } from "@/lib/seo";
 
 // Inhalte aus der Datenbank: nicht beim Build vorrendern (dort gäbe es nur
 // die Seed-Daten der Build-DB), sondern beim ersten Aufruf rendern und dann
@@ -34,7 +34,7 @@ export async function generateMetadata({
   if (!ev || ev.status !== "published") return {};
   const raw = locale === "en" ? ev.description_en || ev.description_de : ev.description_de || ev.description_en;
   const description = raw?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) || undefined;
-  const images = ev.cover_image ? [absoluteUrl(ev.cover_image)] : undefined;
+  const images = ev.cover_image ? [shareImageUrl(ev.cover_image)] : [OG_IMAGE.url];
   return {
     title: ev.title,
     description,
@@ -42,8 +42,8 @@ export async function generateMetadata({
       canonical: pageUrl(`/events/${ev.slug}`, locale),
       languages: { de: pageUrl(`/events/${ev.slug}`, "de"), en: pageUrl(`/events/${ev.slug}`, "en") },
     },
-    openGraph: { title: ev.title, description, images, type: "website" },
-    twitter: { card: images ? "summary_large_image" : "summary", title: ev.title, description, images },
+    openGraph: { title: ev.title, description, images, type: "website", siteName: "VAYVE", url: pageUrl(`/events/${ev.slug}`, locale) },
+    twitter: { card: "summary_large_image", title: ev.title, description, images },
   };
 }
 
@@ -128,20 +128,28 @@ export default async function EventDetailPage({
     </div>
   );
 
-  const flyer = ev.cover_image ? (
-    // Natürliches Seitenverhältnis, nie gestreckt: self-start statt stretch.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+  const flyerClass = landscape
+    ? "block h-auto max-h-[70vh] w-auto max-w-full self-start border border-line object-contain shadow-[8px_8px_0_0_var(--color-acid)]"
+    : "block h-auto max-h-[78vh] w-auto max-w-full self-center border border-line object-contain shadow-[8px_8px_0_0_var(--color-acid)] lg:self-start";
+
+  // Hochgeladene Flyer laufen durch die Bildoptimierung (WebP, passende
+  // Breite) statt als Original mit mehreren MB. Natürliches Seitenverhältnis,
+  // nie gestreckt: self-start statt stretch.
+  const flyer = !ev.cover_image ? null : size ? (
+    <Image
       src={ev.cover_image}
       alt={ev.title}
-      fetchPriority="high"
-      className={
-        landscape
-          ? "block h-auto max-h-[70vh] w-auto max-w-full self-start border border-line object-contain shadow-[8px_8px_0_0_var(--color-acid)]"
-          : "block h-auto max-h-[78vh] w-auto max-w-full self-center border border-line object-contain shadow-[8px_8px_0_0_var(--color-acid)] lg:self-start"
-      }
+      width={size.width}
+      height={size.height}
+      priority
+      sizes={landscape ? "(max-width: 1280px) 100vw, 1200px" : "(max-width: 1024px) 100vw, 640px"}
+      className={flyerClass}
     />
-  ) : null;
+  ) : (
+    // Externe URL oder unbekanntes Format: Original ausliefern.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={ev.cover_image} alt={ev.title} fetchPriority="high" className={flyerClass} />
+  );
 
   return (
     <article className="pt-16 md:pt-[72px]">
