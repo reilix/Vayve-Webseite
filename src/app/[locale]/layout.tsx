@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FbclidCapture from "@/components/tracking/FbclidCapture";
+import { fontClasses } from "@/lib/fonts";
 
 // Bewusst kein generateStaticParams hier: Es würde jede Unterseite beim Build
 // vorrendern — auch die mit Datenbank-Inhalten, die dann die Seed-Daten der
@@ -29,11 +30,15 @@ export default async function LocaleLayout({
   const messages = (await import(`@/messages/${locale}.json`)).default;
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <FbclidCapture />
-      <Header />
-      <main className="flex-1">{children}</main>
-      <Footer />
-    </NextIntlClientProvider>
+    <html lang={locale} className={`${fontClasses} h-full`} suppressHydrationWarning>
+      <body className="flex min-h-full flex-col antialiased">
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <FbclidCapture />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

@@ -54,7 +54,7 @@ export default async function UpcomingEvents({ locale }: { locale: string }) {
         ) : (
           <div className="grid grid-flow-row-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {events.map((ev) => (
-              <EventCard key={ev.id} event={ev} locale={locale} />
+              <EventCard key={ev.id} event={ev} locale={locale} wideFrom="lg" />
             ))}
           </div>
         )}

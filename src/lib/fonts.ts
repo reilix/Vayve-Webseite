@@ -26,3 +26,6 @@ export const spaceMono = Space_Mono({
   weight: ["400", "700"],
   display: "swap",
 });
+
+/** Alle Schrift-Variablen für das <html>-Tag. */
+export const fontClasses = `${archivo.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`;

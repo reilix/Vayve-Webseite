@@ -13,6 +13,7 @@ import {
 import Container from "@/components/layout/Container";
 import WeeztixEmbed from "@/components/tickets/WeeztixEmbed";
 import { getUploadSize } from "@/lib/image-size";
+import { eventJsonLd, jsonLdHtml, pageUrl, absoluteUrl } from "@/lib/seo";
 
 // Inhalte aus der Datenbank: nicht beim Build vorrendern (dort gäbe es nur
 // die Seed-Daten der Build-DB), sondern beim ersten Aufruf rendern und dann
@@ -28,13 +29,21 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string; locale: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const ev = getBySlug(slug);
-  if (!ev) return {};
+  if (!ev || ev.status !== "published") return {};
+  const raw = locale === "en" ? ev.description_en || ev.description_de : ev.description_de || ev.description_en;
+  const description = raw?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) || undefined;
+  const images = ev.cover_image ? [absoluteUrl(ev.cover_image)] : undefined;
   return {
     title: ev.title,
-    description: ev.description_de ?? undefined,
-    openGraph: ev.cover_image ? { images: [ev.cover_image] } : undefined,
+    description,
+    alternates: {
+      canonical: pageUrl(`/events/${ev.slug}`, locale),
+      languages: { de: pageUrl(`/events/${ev.slug}`, "de"), en: pageUrl(`/events/${ev.slug}`, "en") },
+    },
+    openGraph: { title: ev.title, description, images, type: "website" },
+    twitter: { card: images ? "summary_large_image" : "summary", title: ev.title, description, images },
   };
 }
 
@@ -136,6 +145,11 @@ export default async function EventDetailPage({
 
   return (
     <article className="pt-16 md:pt-[72px]">
+      <script
+        type="application/ld+json"
+        // Eigene, entwertete Daten (jsonLdHtml) — kein Nutzer-HTML.
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventJsonLd(ev, locale)) }}
+      />
       {/* Kopf: Flyer + Eckdaten. Dahinter eine weichgezeichnete Kopie des
           Flyers als Atmosphäre. */}
       <section className="relative overflow-hidden border-b border-line">

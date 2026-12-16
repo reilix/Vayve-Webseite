@@ -19,9 +19,16 @@ const STATUS_TONE: Record<string, string> = {
 export default async function EventCard({
   event,
   locale,
+  wideFrom = "sm",
 }: {
   event: EventRecord;
   locale: string;
+  /**
+   * Ab welcher Breite eine Querformat-Karte zwei Spalten belegt. Die
+   * Startseite zeigt nur eine Reihe; dort ab "lg", damit auf dem Tablet
+   * (zwei Spalten) keine Lücke neben einem Hochformat-Flyer bleibt.
+   */
+  wideFrom?: "sm" | "lg";
 }) {
   const past = isPast(event.starts_at);
   const external = !event.cover_image?.startsWith("/");
@@ -40,7 +47,7 @@ export default async function EventCard({
       href={{ pathname: "/events/[slug]", params: { slug: event.slug } }}
       className={cn(
         "group relative flex flex-col border border-line bg-surface transition-[transform,box-shadow,border-color] duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:border-acid hover:shadow-[var(--shadow-hard-acid)]",
-        landscape && "sm:col-span-2",
+        landscape && (wideFrom === "lg" ? "lg:col-span-2" : "sm:col-span-2"),
       )}
     >
       {/* Kopfzeile */}
@@ -52,7 +59,10 @@ export default async function EventCard({
       {/* Flyer nie beschnitten (object-contain): Hochformat in 4:5, Querformat
           im eigenen Verhältnis. Freie Ränder füllt eine weichgezeichnete
           Mini-Kopie — 64 px reichen dafür. */}
-      <div className="relative w-full overflow-hidden bg-base" style={{ aspectRatio: boxRatio }}>
+      {/* flex-1: Steht die Karte neben einer höheren (z. B. Querformat neben
+          Hochformat auf dem Tablet), wächst die Bildfläche mit, statt unter
+          dem Text eine leere Fläche zu lassen. */}
+      <div className="relative w-full flex-1 overflow-hidden bg-base" style={{ aspectRatio: boxRatio }}>
         {event.cover_image ? (
           <>
             <Image
@@ -101,7 +111,7 @@ export default async function EventCard({
       </div>
 
       {/* Inhalt unter dem Flyer — überdeckt keine Flyer-Texte */}
-      <div className="flex flex-1 flex-col border-t border-line p-4">
+      <div className="flex flex-col border-t border-line p-4">
         <h3 className="font-display text-2xl leading-[0.95] text-cream break-words">{event.title}</h3>
         {(event.location_name || event.city) && (
           <p className="label-mono mt-3 text-cream/70">

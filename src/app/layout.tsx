@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { archivo, spaceGrotesk, spaceMono } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,17 +27,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html
-      className={`${archivo.variable} ${spaceGrotesk.variable} ${spaceMono.variable} h-full`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-full flex flex-col antialiased">{children}</body>
-    </html>
-  );
+/**
+ * Das <html>-Tag steht in den Layouts darunter ([locale], admin) bzw. in
+ * not-found.tsx — nur dort ist die Sprache bekannt. Sie hier über headers()
+ * zu lesen, machte jede Seite dynamisch und hebelte den SiteGround-Cache aus.
+ */
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return children;
 }
